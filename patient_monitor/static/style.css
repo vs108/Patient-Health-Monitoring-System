@@ -1,0 +1,31 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+  padding: 40px;
+  color: #343a40;
+}
+h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #007bff;
+}
+canvas {
+  display: block;
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  padding: 10px;
+  width: 90%;
+  max-width: 800px;
+}
+.alert-box {
+  background-color: #ffdddd;
+  border-left: 6px solid #f44336;
+  padding: 16px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 800px;
+  font-weight: bold;
+  color: #a94442;
+}

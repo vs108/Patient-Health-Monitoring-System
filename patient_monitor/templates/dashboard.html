@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Patient Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Remote Patient Monitoring</h1>
+  <div id="alertBox" class="alert-box" style="display:none;">
+    ⚠️ Critical alert detected!
+  </div>
+  <canvas id="chartHR" height="100"></canvas>
+  <canvas id="chartSpO2" height="100"></canvas>
+  <canvas id="chartTemp" height="100"></canvas>
+  <script>
+    async function fetchData() {
+      const response = await fetch('/api/data');
+      return await response.json();
+    }
+    function renderChart(ctxId, label, key, color, data) {
+      const ctx = document.getElementById(ctxId).getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: data.map(d => new Date(d.timestamp).toLocaleTimeString()),
+          datasets: [{
+            label: label,
+            data: data.map(d => d[key]),
+            borderColor: color,
+            fill: false,
+            tension: 0.3
+          }]
+        },
+        options: { scales: { y: { beginAtZero: false } } }
+      });
+    }
+    fetchData().then(data => {
+      if (data.some(d => d.alert === true)) {
+        document.getElementById("alertBox").style.display = "block";
+      }
+      renderChart('chartHR', 'Heart Rate (bpm)', 'heart_rate', 'red', data);
+      renderChart('chartSpO2', 'SpO2 (%)', 'spo2', 'blue', data);
+      renderChart('chartTemp', 'Temperature (°C)', 'temperature', 'green', data);
+    });
+  </script>
+</body>
+</html>
